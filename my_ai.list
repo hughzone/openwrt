@@ -48,8 +48,7 @@ DOMAIN-SUFFIX,generativelanguage.googleapis.com
 DOMAIN-SUFFIX,gemini.google.com
 DOMAIN-SUFFIX,makersuite.google.com
 DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
-# Gemini 网页版页面级依赖：这些请求原先落在 Google 策略，出口 IP 与 gemini.google.com 不同，
-# 同一会话多 IP 会被 Google 判定 unusual traffic（google.com/sorry 拦截页）。
+# Gemini 网页版页面级依赖
 DOMAIN-SUFFIX,www.googleapis.com
 DOMAIN-SUFFIX,optimizationguide-pa.googleapis.com
 DOMAIN-SUFFIX,content-autofill.googleapis.com
