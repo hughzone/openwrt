@@ -53,6 +53,8 @@ DOMAIN-SUFFIX,www.googleapis.com
 DOMAIN-SUFFIX,optimizationguide-pa.googleapis.com
 DOMAIN-SUFFIX,content-autofill.googleapis.com
 DOMAIN-SUFFIX,mtalk.google.com
+# Google 账号鉴权：Gemini 登录态刷新会带 cookie 请求，与主域不同 IP 会触发风控
+DOMAIN-SUFFIX,accounts.google.com
 
 # === Anthropic Claude ===
 DOMAIN-SUFFIX,anthropic.com
