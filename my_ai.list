@@ -1,25 +1,60 @@
+# ============================================================
+# my_ai.list — AI 服务分流清单（Open-Box「AI」策略 / Clash RULE-SET 共用）
+# 格式：DOMAIN-SUFFIX（含子域）/ DOMAIN（精确主机）
+# 主力服务 GPT / Gemini / Antigravity 逐条补全，注释为用途说明
+# 注意：OpenBox 清单解析器会把紧跟在注释行后的第一条规则吞掉，
+#       所以每个注释块后面都留一个空行，改的时候不要删。
+# ============================================================
+
 # === OpenAI / ChatGPT ===
+
+# 主域：api / platform / auth 等都在这个后缀下
+
+DOMAIN-SUFFIX,openai.com
+
+# 登录与鉴权
+
 DOMAIN-SUFFIX,auth.openai.com
 DOMAIN-SUFFIX,auth0.openai.com
+DOMAIN-SUFFIX,setup.auth.openai.com
+
+# ChatGPT 网页版与桌面/移动客户端
+
+DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,chat.openai.com
 DOMAIN-SUFFIX,chat.openai.com.cdn.cloudflare.net
-DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,desktop.chat.openai.com
-DOMAIN-SUFFIX,files.oaiusercontent.com
 DOMAIN-SUFFIX,ios.chat.openai.com
-DOMAIN-SUFFIX,openai-api.arkoselabs.com
-DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
+
+# API 网关与历史域名
+
 DOMAIN-SUFFIX,openaiapi.com
 DOMAIN-SUFFIX,openaiapi.openai.com
 DOMAIN-SUFFIX,openaiapi-platform.openai.com
+
+# 静态资源与文件（上传、图片、头像）
+
 DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,files.oaiusercontent.com
 DOMAIN-SUFFIX,openaicom.imgix.net
 DOMAIN-SUFFIX,openaicom-api.azureedge.net
 DOMAIN-SUFFIX,openaicomproductionae4b.blob.core.windows.net
 DOMAIN-SUFFIX,production-openaicom-storage.azureedge.net
-DOMAIN-SUFFIX,setup.auth.openai.com
+DOMAIN-SUFFIX,openaimerge.com
+
+# 反机器人验证（Arkose / FunCaptcha）
+
+DOMAIN-SUFFIX,openai-api.arkoselabs.com
+DOMAIN-SUFFIX,client-api.arkoselabs.com
+
+# Sora
+
+DOMAIN-SUFFIX,sora.com
+
+# 第三方前端依赖（特性开关、埋点、客服、支付、搜索）
+
 DOMAIN-SUFFIX,statsigapi.net
 DOMAIN-SUFFIX,events.statsigapi.net
 DOMAIN-SUFFIX,featureassets.org
@@ -34,48 +69,121 @@ DOMAIN-SUFFIX,browser-intake-datadoghq.com
 DOMAIN-SUFFIX,challenge.cloudflare.com
 DOMAIN-SUFFIX,sentry.io
 
-# === Google Gemini & Vertex AI ===
-DOMAIN-SUFFIX,ai.google.dev
-DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com
-DOMAIN-SUFFIX,aistudio.google.com
-DOMAIN-SUFFIX,bard.google.com
-DOMAIN-SUFFIX,cloudaicompanion.googleapis.com
-DOMAIN-SUFFIX,deepmind.com
-DOMAIN-SUFFIX,deepmind.google
-DOMAIN-SUFFIX,generativeai.google
-DOMAIN-SUFFIX,generativelanguage.google
-DOMAIN-SUFFIX,generativelanguage.googleapis.com
+# === Google Gemini（网页版 / App）===
+
+# 主域与前端静态资源
+
+DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,gemini.google.com
-DOMAIN-SUFFIX,makersuite.google.com
+DOMAIN-SUFFIX,gemini.gstatic.com
+DOMAIN-SUFFIX,bard.google.com
+
+# Gemini 后端（-pa.googleapis.com / -pa.clients6.google.com 系列）
+
+DOMAIN-SUFFIX,geller-pa.googleapis.com
+DOMAIN-SUFFIX,geminiweb-pa.clients.google.com
+DOMAIN-SUFFIX,geminiweb-pa.clients6.google.com
 DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
-# Gemini 网页版页面级依赖
+DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
+DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
+DOMAIN-SUFFIX,aida.googleapis.com
+
+# Gemini 页面依赖的共享 Google 主机（与主站同出口，避免风控）
+
+DOMAIN-SUFFIX,accounts.google.com
+DOMAIN-SUFFIX,apis.google.com
 DOMAIN-SUFFIX,www.googleapis.com
+DOMAIN-SUFFIX,ogs.google.com
 DOMAIN-SUFFIX,optimizationguide-pa.googleapis.com
 DOMAIN-SUFFIX,content-autofill.googleapis.com
 DOMAIN-SUFFIX,mtalk.google.com
-# Google 账号鉴权：Gemini 登录态刷新会带 cookie 请求，与主域不同 IP 会触发风控
-DOMAIN-SUFFIX,accounts.google.com
+DOMAIN-SUFFIX,waa-pa.clients6.google.com
+
+# === Google AI Studio / Gemini API（generativelanguage）===
+
+DOMAIN-SUFFIX,ai.google.dev
+DOMAIN-SUFFIX,aistudio.google.com
+DOMAIN-SUFFIX,ai.studio
+DOMAIN-SUFFIX,makersuite.google.com
+DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com
+DOMAIN-SUFFIX,alkalicore-pa.clients6.google.com
+DOMAIN-SUFFIX,webchannel-alkalimakersuite-pa.clients6.google.com
+DOMAIN-SUFFIX,generativelanguage.googleapis.com
+DOMAIN-SUFFIX,generativelanguage.google
+DOMAIN-SUFFIX,generativeai.google
+DOMAIN-SUFFIX,deepmind.com
+DOMAIN-SUFFIX,deepmind.google
+
+# === Gemini 系产品（NotebookLM / Jules / Labs）===
+
+DOMAIN-SUFFIX,notebooklm.google
+DOMAIN-SUFFIX,notebooklm.google.com
+DOMAIN-SUFFIX,notebooklm.googleapis.com
+DOMAIN-SUFFIX,notebooklm-pa.googleapis.com
+DOMAIN-SUFFIX,jules.google
+DOMAIN-SUFFIX,jules.google.com
+DOMAIN-SUFFIX,labs.google
+DOMAIN-SUFFIX,flow.google
+
+# === Google Antigravity（agentic IDE）===
+
+# 官网、下载与功能开关
+
+DOMAIN-SUFFIX,antigravity.google
+DOMAIN-SUFFIX,antigravity.google.com
+DOMAIN-SUFFIX,antigravity.googleapis.com
+DOMAIN-SUFFIX,antigravity-pa.googleapis.com
+DOMAIN-SUFFIX,antigravity-unleash.goog
+
+# 核心后端：Cloud Code / Code Assist
+
+DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
+DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com
+DOMAIN-SUFFIX,aicode.googleapis.com
+DOMAIN-SUFFIX,businessaicode.googleapis.com
+DOMAIN-SUFFIX,cloudaicompanion.googleapis.com
+DOMAIN-SUFFIX,jetski-webchannel.googleapis.com
+
+# Vertex AI 端点（Antigravity 企业模式 / Model Garden）
+
+DOMAIN-SUFFIX,aiplatform.googleapis.com
+DOMAIN-SUFFIX,rep.googleapis.com
+
+# 自动更新器（Cloud Run，精确主机）
+
+DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app
+DOMAIN,antigravity-hub-auto-updater-974169037036.us-central1.run.app
+
+# Google 共用端点（官方端点表内；若影响其他 Google 服务可注释掉）
+
+DOMAIN-SUFFIX,feedback-pa.googleapis.com
+DOMAIN-SUFFIX,firebaselogging-pa.googleapis.com
 
 # === Anthropic Claude ===
+
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,anthropicusercontent.com
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,usefathom.com
 
 # === Microsoft Copilot ===
+
 DOMAIN-SUFFIX,api.githubcopilot.com
 DOMAIN-SUFFIX,bingapis.com
 DOMAIN-SUFFIX,githubcopilot.com
 DOMAIN-SUFFIX,copilot.microsoft.com
 
 # === X.ai Grok ===
+
 DOMAIN-SUFFIX,grok.com
 DOMAIN-SUFFIX,x.ai
 
 # === Meta AI ===
+
 DOMAIN-SUFFIX,meta.ai
 
 # === 其他 AI 服务 ===
+
 DOMAIN-SUFFIX,clipdrop.co
 DOMAIN-SUFFIX,codeium.com
 DOMAIN-SUFFIX,codeiumdata.com
@@ -95,5 +203,6 @@ DOMAIN-SUFFIX,stabilityai.com
 DOMAIN-SUFFIX,groq.com
 
 # ===== OpenCode Go 模型调用（预留，暂不启用）=====
+
 # DOMAIN-SUFFIX,opencode.ai
 # DOMAIN-SUFFIX,models.dev
